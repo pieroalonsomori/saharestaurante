@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAHA Restaurante | Experiencia Sensorial Completa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Poppins:wght@200;300;400;600&display=swap');
+
+        :root {
+            --saha-orange: #f27405;
+            --saha-gold: #c5a059;
+            --saha-black: #050505;
+            --saha-card: rgba(20, 20, 20, 0.7);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--saha-black);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 45%, #b38728 70%, #fbf5b7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-blur {
+            backdrop-filter: blur(20px);
+            background-color: rgba(5, 5, 5, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-visual {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(5,5,5,1)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .item-card {
+            background: var(--saha-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .item-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--saha-orange);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .category-scroll::-webkit-scrollbar { display: none; }
+        .category-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .price-text { color: var(--saha-orange); font-weight: 700; }
+        
+        /* LOGO CENTRAL - TAMAÑO GRANDE */
+        .logo-main { 
+            height: 240px; 
+            width: auto; 
+            filter: drop-shadow(0 0 25px rgba(197, 160, 89, 0.3));
+            transition: transform 0.3s ease;
+        }
+        .logo-main:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full z-50 nav-blur">
+        <div class="w-full px-4 md:px-10"> <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <img src="C:\Users\USUARIO\Pictures\sahalogo.png" alt="Saha" class="h-10">
+                    <div class="flex flex-col">
+                        <span class="text-xl font-black gold-gradient tracking-tighter uppercase leading-none"></span>
+                        <span class="text-[6px] tracking-[0.4em] text-[#f27405] uppercase font-bold"></span>
+                    </div>
+                </div>
+                <div class="hidden lg:flex space-x-8 items-center">
+                    <a href="#hero" class="text-[9px] uppercase tracking-widest font-medium hover:text-[#f27405] transition-all">Inicio</a>
+                    <a href="#menu-full" class="text-[9px] uppercase tracking-widest font-medium hover:text-[#f27405] transition-all">La Carta</a>
+                    <a href="#reservas" class="px-6 py-2 bg-[#f27405] text-white rounded-full text-[9px] font-black tracking-widest hover:bg-orange-600 transition-all">RESERVAR</a>
+                </div>
+                <button class="lg:hidden text-white"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <div class="bg-black/40 border-t border-white/5 py-3 overflow-x-auto category-scroll">
+            <div class="flex space-x-8 px-6 whitespace-nowrap text-[8px] uppercase tracking-[0.3em] font-bold text-gray-500">
+                <a href="#desayunos" class="hover:text-white transition-colors">Desayunos</a>
+                <a href="#sandwiches" class="hover:text-white transition-colors">Sándwiches</a>
+                <a href="#entradas" class="hover:text-white transition-colors">Entradas</a>
+                <a href="#pescados" class="hover:text-white transition-colors">Pescados</a>
+                <a href="#carnes" class="hover:text-white transition-colors">Carnes</a>
+                <a href="#regionales" class="hover:text-white transition-colors">Regionales</a>
+                <a href="#tablas" class="hover:text-white transition-colors">Tablas</a>
+                <a href="#bebidas" class="hover:text-white transition-colors">Bebidas</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero-visual h-[90vh] flex flex-col items-center justify-center text-center px-4">
+        <div class="flex flex-col items-center max-w-4xl">
+            <img src="C:\Users\USUARIO\Pictures\sahalogo.png" alt="Saha Logo" class="logo-main">
+            
+            <p class="text-white text-sm md:text-xl font-light tracking-[0.5em] uppercase border-y border-white/10 py-4 px-10 mt-10">
+                Carta de Sabores
+            </p>
+            
+            <div class="pt-12 flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#menu-full" class="px-10 py-3 bg-[#f27405] text-white rounded-full text-[10px] font-bold uppercase tracking-widest hover:scale-105 transition-all shadow-lg shadow-orange-500/20">Explorar Menú</a>
+                <a href="#reservas" class="px-10 py-3 border border-white/20 text-white rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-white/10 transition-all">Reservar Mesa</a>
+            </div>
+        </div>
+    </section>
+
+    <main id="menu-full" class="max-w-7xl mx-auto px-6 py-32 space-y-40">
+        
+        <section id="desayunos" class="reveal">
+            <div class="mb-12 border-l-4 border-[#f27405] pl-6">
+                <h3 class="text-4xl font-black uppercase tracking-tighter">Combos & Desayunos</h3>
+                <p class="text-xs text-gray-500 uppercase tracking-widest mt-2">Para empezar bien el día</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="item-card p-6 rounded-2xl">
+                    <div class="flex justify-between mb-2">
+                        <h4 class="font-bold uppercase tracking-tight">Continental</h4>
+                        <span class="price-text">s/15.00</span>
+                    </div>
+                    <p class="text-[10px] text-gray-400 italic">Tostadas, mantequilla, mermelada, jugo de papaya, café o infusión.</p>
+                </div>
+                <div class="item-card p-6 rounded-2xl">
+                    <div class="flex justify-between mb-2">
+                        <h4 class="font-bold uppercase tracking-tight">Vegetariano</h4>
+                        <span class="price-text">s/18.00</span>
+                    </div>
+                    <p class="text-[10px] text-gray-400 italic">Tostadas, omelette de verduras, papas fritas, jugo de estación, café o infusión.</p>
+                </div>
+                <div class="item-card p-6 rounded-2xl border-orange-500/20">
+                    <div class="flex justify-between mb-2">
+                        <h4 class="font-bold uppercase tracking-tight">Regional</h4>
+                        <span class="price-text">s/18.00</span>
+                    </div>
+                    <p class="text-[10px] text-gray-400 italic">Cecina o chorizo, patacones o tacacho, salsa criolla, jugo de estación, café o infusión.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="sandwiches" class="reveal">
+            <div class="mb-12 text-right border-r-4 border-[#f27405] pr-6">
+                <h3 class="text-4xl font-black uppercase tracking-tighter">Sándwiches</h3>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <div><h4 class="font-bold text-sm">Mixto de Jamón y Queso</h4></div>
+                        <span class="price-text">s/8.00</span>
+                    </div>
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <div><h4 class="font-bold text-sm">Sándwich de Pollo</h4><p class="text-[9px] text-gray-500 italic">Con mayonesa, apio, lechuga y tomate.</p></div>
+                        <span class="price-text">s/8.00</span>
+                    </div>
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <div><h4 class="font-bold text-sm">Pan con Chicharrón de Cerdo</h4><p class="text-[9px] text-gray-500 italic">Camote frito y salsa criolla.</p></div>
+                        <span class="price-text">s/14.00</span>
+                    </div>
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <div><h4 class="font-bold text-sm">Sándwich Amazónico</h4><p class="text-[9px] text-gray-500 italic">Cecina con verduras regionales y salsa de cocona.</p></div>
+                        <span class="price-text">s/15.00</span>
+                    </div>
+                    <div class="item-card p-6 rounded-2xl border-[#f27405]/30">
+                        <div class="flex justify-between">
+                            <h4 class="font-black text-[#f27405] text-sm uppercase">CLUB SÁNDWICH</h4>
+                            <span class="price-text">s/25.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/5 p-8 rounded-[2rem] border border-white/5">
+                    <h5 class="text-[#f27405] font-black text-[10px] uppercase tracking-[0.4em] mb-8 text-center">Individuales & Extras</h5>
+                    <div class="grid grid-cols-2 gap-x-8 gap-y-4 text-[10px] font-medium uppercase tracking-widest">
+                        <div class="flex justify-between border-b border-white/5 pb-2"><span>Chorizo</span><span class="text-gray-400">s/4.50</span></div>
+                        <div class="flex justify-between border-b border-white/5 pb-2"><span>Huevo</span><span class="text-gray-400">s/3.50</span></div>
+                        <div class="flex justify-between border-b border-white/5 pb-2"><span>Pollo</span><span class="text-gray-400">s/4.00</span></div>
+                        <div class="flex justify-between border-b border-white/5 pb-2"><span>Queso Fresco</span><span class="text-gray-400">s/3.50</span></div>
+                        <div class="flex justify-between border-b border-white/5 pb-2"><span>Triple</span><span class="text-gray-400">s/6.50</span></div>
+                        <div class="flex justify-between border-b border-white/5 pb-2"><span>Palta</span><span class="text-gray-400">s/4.50</span></div>
+                        <div class="flex justify-between border-b border-white/5 pb-2"><span>Hot Dog</span><span class="text-gray-400">s/4.00</span></div>
+                        <div class="flex justify-between border-b border-white/5 pb-2"><span>Atún</span><span class="text-gray-400">s/4.50</span></div>
+                        <div class="flex justify-between border-b border-white/5 pb-2 col-span-2"><span>Mixto Especial</span><span class="text-gray-400">s/6.00</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="entradas" class="reveal">
+            <div class="mb-12 border-l-4 border-[#f27405] pl-6">
+                <h3 class="text-4xl font-black uppercase tracking-tighter">Entradas</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="item-card p-6 rounded-2xl">
+                    <div class="flex justify-between mb-2">
+                        <h4 class="font-bold text-sm uppercase">Leche de Tigre</h4>
+                        <span class="price-text">s/20.00</span>
+                    </div>
+                </div>
+                <div class="item-card p-6 rounded-2xl">
+                    <div class="flex justify-between mb-2">
+                        <h4 class="font-bold text-sm uppercase">Papa a la Huancaína</h4>
+                        <span class="price-text">s/20.00</span>
+                    </div>
+                    <p class="text-[9px] text-gray-500 italic">Crema de ají amarillo, queso, aceituna y huevo cocido.</p>
+                </div>
+                <div class="item-card p-6 rounded-2xl">
+                    <div class="flex justify-between mb-2">
+                        <h4 class="font-bold text-sm uppercase">Causa Acevichada</h4>
+                        <span class="price-tag">s/20.00</span>
+                    </div>
+                    <p class="text-[9px] text-gray-500 italic">Papa amarilla rellena de palta y coronada con ceviche.</p>
+                </div>
+                <div class="item-card p-6 rounded-2xl">
+                    <div class="flex justify-between mb-2">
+                        <h4 class="font-bold text-sm uppercase">Ensalada de Chonta</h4>
+                        <span class="price-text">s/18.00</span>
+                    </div>
+                    <p class="text-[9px] text-gray-500 italic">Palmito fresco con vinagreta de cecina.</p>
+                </div>
+                <div class="item-card p-6 rounded-2xl">
+                    <div class="flex justify-between mb-2">
+                        <h4 class="font-bold text-sm uppercase">Alitas a la BBQ</h4>
+                        <span class="price-text">s/22.00</span>
+                    </div>
+                </div>
+                <div class="item-card p-6 rounded-2xl">
+                    <div class="flex justify-between mb-2">
+                        <h4 class="font-bold text-sm uppercase">Dieta de Pollo</h4>
+                        <span class="price-text">s/20.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pescados" class="reveal">
+            <div class="mb-12 text-right border-r-4 border-[#f27405] pr-6">
+                <h3 class="text-4xl font-black uppercase tracking-tighter">Pescados & Combinados</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <div class="item-card p-5 rounded-xl flex justify-between items-center">
+                        <h4 class="font-bold text-sm uppercase">Ceviche de Pescado</h4>
+                        <span class="price-text">s/28.00</span>
+                    </div>
+                    <div class="item-card p-5 rounded-xl flex justify-between items-center">
+                        <h4 class="font-bold text-sm uppercase">Pescado a la Plancha</h4>
+                        <span class="price-text">s/26.00</span>
+                    </div>
+                    <div class="item-card p-5 rounded-xl flex justify-between items-center">
+                        <h4 class="font-bold text-sm uppercase">Pescado a Salsa de Cocona</h4>
+                        <span class="price-text">s/28.00</span>
+                    </div>
+                    <div class="item-card p-5 rounded-xl flex justify-between items-center">
+                        <h4 class="font-bold text-sm uppercase">Pescado a la Loretana</h4>
+                        <span class="price-text">s/28.00</span>
+                    </div>
+                    <div class="item-card p-5 rounded-xl flex justify-between items-center">
+                        <h4 class="font-bold text-sm uppercase">Pescado al Ajo</h4>
+                        <span class="price-text">s/28.00</span>
+                    </div>
+                    <div class="item-card p-5 rounded-xl flex justify-between items-center">
+                        <h4 class="font-bold text-sm uppercase">Pescado Frito</h4>
+                        <span class="price-text">s/26.00</span>
+                    </div>
+                    <div class="item-card p-5 rounded-xl flex justify-between items-center">
+                        <h4 class="font-bold text-sm uppercase">Chicharrón de Pescado</h4>
+                        <span class="price-text">s/28.00</span>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="item-card p-8 rounded-3xl border-orange-500/30 bg-gradient-to-br from-orange-500/5 to-transparent">
+                        <span class="text-[8px] font-black tracking-widest text-[#f27405] uppercase mb-4 block">Especialidad de la casa</span>
+                        <div class="flex justify-between items-center">
+                            <div><h4 class="text-xl font-black uppercase tracking-tight">Combinado Clásico</h4><p class="text-[10px] text-gray-500 mt-1 italic">Ceviche Tradicional + Chicharrón de Pescado</p></div>
+                            <span class="text-2xl font-black text-[#f27405]">s/32</span>
+                        </div>
+                    </div>
+                    <div class="item-card p-8 rounded-3xl border-orange-500/30 bg-gradient-to-br from-orange-500/5 to-transparent">
+                        <span class="text-[8px] font-black tracking-widest text-[#f27405] uppercase mb-4 block">Fusión Yurimaguas</span>
+                        <div class="flex justify-between items-center">
+                            <div><h4 class="text-xl font-black uppercase tracking-tight">Combinado Yurimagüino</h4><p class="text-[10px] text-gray-500 mt-1 italic">Ceviche Tradicional + Chicharrón de Cerdo</p></div>
+                            <span class="text-2xl font-black text-[#f27405]">s/34</span>
+                        </div>
+                    </div>
+                    <div class="p-8 rounded-3xl bg-[#111] border border-white/5 space-y-4">
+                         <h5 class="text-[10px] font-black uppercase text-gray-600 tracking-[0.2em]">Guarniciones Incluidas</h5>
+                         <p class="text-[9px] text-gray-500 leading-relaxed uppercase">Tacacho • Patacones • Plátano frito • Arroz • Yuca sancochada o frita</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="carnes" class="reveal">
+            <div class="mb-12 border-l-4 border-[#f27405] pl-6">
+                <h3 class="text-4xl font-black uppercase tracking-tighter">Carnes & Platos Regionales</h3>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <div class="item-card p-8 rounded-3xl border-l-8 border-[#f27405]">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-2xl font-black uppercase">Lomo Saltado de Casa</h4>
+                            <span class="text-2xl font-black text-[#f27405]">s/34.00</span>
+                        </div>
+                        <p class="text-xs text-gray-400 font-light italic">Lomo fino flameado con sacha culantro, servido con arroz y papas fritas.</p>
+                    </div>
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <h4 class="font-bold text-sm uppercase">Lomo a la Pimienta</h4>
+                        <span class="price-text">s/35.00</span>
+                    </div>
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <h4 class="font-bold text-sm uppercase">Filete de Mignon</h4>
+                        <span class="price-text">s/36.00</span>
+                    </div>
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <h4 class="font-bold text-sm uppercase">Tacu Tacu con Lomo Saltado</h4>
+                        <span class="price-text">s/36.00</span>
+                    </div>
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <h4 class="font-bold text-sm uppercase">Chuleta a la Mostaza</h4>
+                        <span class="price-text">s/34.00</span>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="item-card p-8 rounded-3xl bg-gradient-to-r from-[#111] to-black">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-2xl font-black uppercase gold-gradient">Patarashca de Casa</h4>
+                            <span class="text-2xl font-black text-[#f27405]">s/32.00</span>
+                        </div>
+                        <p class="text-xs text-gray-400 font-light italic leading-relaxed">Pescado fresco, verduras regionales y cecina envueltos en hoja de bijao a la parrilla.</p>
+                    </div>
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <h4 class="font-bold text-sm uppercase">Tacu Tacu con Cecina Saltada</h4>
+                        <span class="price-text">s/34.00</span>
+                    </div>
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <h4 class="font-bold text-sm uppercase">Cecina con Tacacho</h4>
+                        <span class="price-text">s/34.00</span>
+                    </div>
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <h4 class="font-bold text-sm uppercase">Chaufa Regional</h4>
+                        <span class="price-text">s/30.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tablas" class="reveal">
+            <div class="mb-12 text-center">
+                <h3 class="text-4xl font-black uppercase tracking-tighter gold-gradient">Tablas de Picar</h3>
+                <div class="w-16 h-1 bg-[#f27405] mx-auto mt-4"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="item-card p-6 rounded-2xl text-center">
+                    <h4 class="font-bold uppercase tracking-tight mb-2">Canastitas Amazónicas</h4>
+                    <span class="price-text block mb-2">s/22.00</span>
+                    <p class="text-[9px] text-gray-500 italic">8 Unidades. Plátano verde relleno con chorizo y cecina.</p>
+                </div>
+                <div class="item-card p-6 rounded-2xl text-center">
+                    <h4 class="font-bold uppercase tracking-tight mb-2">Tequeños Rellenos</h4>
+                    <span class="price-text block mb-2">s/20.00</span>
+                    <p class="text-[9px] text-gray-500 italic">12 Unidades. Con trozos de cecina y crema de palta.</p>
+                </div>
+                <div class="item-card p-6 rounded-2xl text-center">
+                    <h4 class="font-bold uppercase tracking-tight mb-2">Tríos de Ceviches</h4>
+                    <span class="price-text block mb-2">s/39.00</span>
+                    <p class="text-[9px] text-gray-500 italic">Clásico, Ají Amarillo y Ají Rocoto.</p>
+                </div>
+                <div class="item-card p-6 rounded-2xl text-center">
+                    <h4 class="font-bold uppercase tracking-tight mb-2">Mix de Chicharrones</h4>
+                    <span class="price-text block mb-2">s/39.00</span>
+                    <p class="text-[9px] text-gray-500 italic">Pescado y Pollo empanizados con yuca frita.</p>
+                </div>
+                <div class="item-card p-10 rounded-3xl lg:col-span-2 border-orange-500/50 flex flex-col items-center justify-center">
+                    <h4 class="text-3xl font-black uppercase tracking-widest gold-gradient mb-4">Mixtura Amazónica</h4>
+                    <p class="text-xs text-gray-400 mb-6 max-w-md mx-auto italic text-center">Cecina, chorizo, morcilla, patacones, yuca frita, tacachitos y salsa de cocona.</p>
+                    <span class="text-4xl font-black text-[#f27405]">s/56.00</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div>
+                <div class="mb-10 border-l-4 border-[#f27405] pl-6">
+                    <h3 class="text-3xl font-black uppercase tracking-tighter">Pastas</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <h4 class="font-bold text-xs uppercase">Espagueti Alfredo c/ Pechuga</h4>
+                        <span class="price-text">s/30.00</span>
+                    </div>
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <h4 class="font-bold text-xs uppercase">Espagueti Lomo Saltado c/ Huancaína</h4>
+                        <span class="price-text">s/36.00</span>
+                    </div>
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <h4 class="font-bold text-xs uppercase">Tallarín Saltado Criollo c/ Lomo</h4>
+                        <span class="price-text">s/36.00</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="mb-10 border-l-4 border-[#f27405] pl-6">
+                    <h3 class="text-3xl font-black uppercase tracking-tighter">Pollos</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <h4 class="font-bold text-xs uppercase">Pechuga a la Plancha</h4>
+                        <span class="price-text">s/25.00</span>
+                    </div>
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <h4 class="font-bold text-xs uppercase">Milanesa de Pollo</h4>
+                        <span class="price-text">s/26.00</span>
+                    </div>
+                    <div class="item-card p-6 rounded-2xl flex justify-between items-center">
+                        <h4 class="font-bold text-xs uppercase">Chicharrón de Pollo</h4>
+                        <span class="price-text">s/26.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bebidas" class="reveal">
+            <div class="mb-16 text-center">
+                <h3 class="text-4xl font-black uppercase tracking-tighter">Bebidas & Refrescos</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/5">
+                    <h4 class="text-[#f27405] font-black text-[10px] uppercase tracking-widest mb-6">Refrescos</h4>
+                    <p class="text-[9px] text-gray-500 mb-4 italic">Jarra s/15.00 | Vaso s/5.00</p>
+                    <ul class="text-[10px] space-y-3 font-medium text-gray-300">
+                        <li>Camu Camu</li>
+                        <li>Maíz Morado</li>
+                        <li>Maracuyá</li>
+                        <li>Cocona</li>
+                        <li>Frutas de Estación</li>
+                    </ul>
+                </div>
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/5">
+                    <h4 class="text-[#f27405] font-black text-[10px] uppercase tracking-widest mb-6">Jugos</h4>
+                    <ul class="text-[10px] space-y-3 font-medium">
+                        <li class="flex justify-between"><span>Papaya</span><span>s/5.00</span></li>
+                        <li class="flex justify-between"><span>Surtido</span><span>s/4.50</span></li>
+                        <li class="flex justify-between"><span>Papaya c/ Leche</span><span>s/7.00</span></li>
+                        <li class="flex justify-between"><span>Especial</span><span>s/7.50</span></li>
+                        <li class="flex justify-between"><span>Plátano c/ Leche</span><span>s/7.50</span></li>
+                        <li class="flex justify-between"><span>Fresa c/ Leche</span><span>s/8.00</span></li>
+                        <li class="flex justify-between"><span>Malta c/ Huevo</span><span>s/8.00</span></li>
+                    </ul>
+                </div>
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/5">
+                    <h4 class="text-[#f27405] font-black text-[10px] uppercase tracking-widest mb-6">Infusiones</h4>
+                    <ul class="text-[10px] space-y-3 font-medium text-gray-300">
+                        <li>Té</li>
+                        <li>Café / Café c/ Leche</li>
+                        <li>Leche c/ Milo</li>
+                        <li>Chapo de Capirona</li>
+                    </ul>
+                </div>
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/5">
+                    <h4 class="text-[#f27405] font-black text-[10px] uppercase tracking-widest mb-6">Frías</h4>
+                    <ul class="text-[10px] space-y-3 font-medium">
+                        <li class="flex justify-between"><span>Pilsen / Cristal / San Juan</span><span>s/8.00</span></li>
+                        <li class="flex justify-between"><span>Gaseosa Personal</span><span>s/2.50</span></li>
+                        <li class="flex justify-between"><span>Gaseosa de Litro</span><span>s/8.00</span></li>
+                        <li class="flex justify-between"><span>Agua San Luis</span><span>s/5.00</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <section id="reservas" class="py-32 bg-gradient-to-t from-[#0a0a0a] to-transparent">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="item-card p-12 md:p-20 rounded-[3rem] text-center border-orange-500/20 shadow-[0_0_80px_rgba(242,116,5,0.1)]">
+                <h3 class="text-5xl md:text-7xl font-black gold-gradient uppercase mb-6 tracking-tighter">Reserva tu mesa</h3>
+                <p class="text-gray-400 mb-12 italic text-lg font-light">"Disfruta de la mejor cocina amazónica en un ambiente exclusivo"</p>
+                
+                <form id="booking-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="text" placeholder="Nombre completo" required class="bg-black/40 border border-white/5 p-5 rounded-2xl focus:border-[#f27405] outline-none transition-all text-[10px] font-bold tracking-widest text-center uppercase">
+                        <input type="tel" placeholder="Número de teléfono" required class="bg-black/40 border border-white/5 p-5 rounded-2xl focus:border-[#f27405] outline-none transition-all text-[10px] font-bold tracking-widest text-center uppercase">
+                        <input type="date" required class="bg-black/40 border border-white/5 p-5 rounded-2xl focus:border-[#f27405] outline-none transition-all text-[10px] font-bold tracking-widest text-center uppercase text-gray-500">
+                        <select class="bg-black/40 border border-white/5 p-5 rounded-2xl focus:border-[#f27405] outline-none transition-all text-[10px] font-bold tracking-widest text-center uppercase text-gray-500">
+                            <option>Mesa para 2</option>
+                            <option>Mesa para 4</option>
+                            <option>Grupo grande (6+)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-[#f27405] text-white py-6 rounded-2xl font-black uppercase tracking-[0.4em] text-xs hover:bg-orange-600 transition-all shadow-2xl">Confirmar reserva en SAHA</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 border-t border-white/5 text-center bg-black">
+        <div class="flex flex-col items-center gap-8">
+            <img src="C:\Users\USUARIO\Pictures\sahalogo.png" alt="Saha Logo" class="h-12 opacity-30 grayscale">
+            <div class="flex gap-10 text-gray-600 text-[10px] font-bold tracking-widest uppercase">
+                <a href="#" class="hover:text-white transition-all">Instagram</a>
+                <a href="#" class="hover:text-white transition-all">Facebook</a>
+                <a href="#" class="hover:text-white transition-all">WhatsApp</a>
+            </div>
+            <p class="text-[8px] uppercase tracking-[0.6em] text-gray-700 font-bold">&copy; 2026 SAHA RESTAURANTE | TODOS LOS DERECHOS RESERVADOS</p>
+        </div>
+    </footer>
+
+    <div id="modal" class="fixed inset-0 bg-black/98 hidden z-[100] items-center justify-center p-4 backdrop-blur-3xl">
+        <div class="text-center space-y-8">
+            <div class="text-[#f27405] text-8xl"><i class="fas fa-check-circle"></i></div>
+            <h4 class="text-4xl font-black gold-gradient uppercase tracking-tighter">Reserva Solicitada</h4>
+            <p class="text-gray-500 text-xs tracking-widest uppercase">Nos comunicaremos con usted para confirmar su lugar.</p>
+            <button onclick="closeModal()" class="px-12 py-4 border border-[#f27405] text-[#f27405] rounded-full text-[10px] font-black tracking-widest uppercase hover:bg-[#f27405] hover:text-white transition-all">Entendido</button>
+        </div>
+    </div>
+
+    <script>
+        // Animaciones de Revelado
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Formulario y Modal
+        const modal = document.getElementById('modal');
+        const form = document.getElementById('booking-form');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            form.reset();
+        });
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
